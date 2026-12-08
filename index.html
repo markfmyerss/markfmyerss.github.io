@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play Save Your Season or rank your favorite NFL, NBA, and MLB players.">
+<title>markfm18 · Sports Games</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; background:#11192b; color:#f7f8ff; font:1rem/1.55 system-ui,sans-serif }
+main { width:min(100% - 2rem, 64rem); margin:auto; padding:clamp(3rem,10vw,8rem) 0 }
+h1 { font-size:clamp(2.75rem,8vw,5rem); line-height:1; letter-spacing:-.055em; margin:0 0 2rem }
+.games { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1rem }
+a { color:inherit }
+.game { display:flex; flex-direction:column; padding:clamp(1.4rem,4vw,2.4rem); border:1px solid #ffffff40; border-radius:1rem; text-decoration:none }
+.season { background:linear-gradient(135deg,#244578,#342756) }
+.favorites { background:linear-gradient(135deg,#314c3d,#172d33) }
+h2 { font-size:clamp(1.65rem,4vw,2.35rem); letter-spacing:-.04em; line-height:1.1; margin:0 }
+p { color:#e1e8f4; margin:.85rem 0 1.5rem }
+.game span { font-weight:700; margin-top:auto }
+.game:hover span { text-decoration:underline }
+a:focus-visible { outline:3px solid #fff; outline-offset:4px }
+footer { margin-top:2rem; color:#c6d0e3; font-size:.9rem }
+</style>
+</head>
+<body>
+<main>
+<h1>Choose a game</h1>
+<div class="games">
+<a class="game season" href="https://markfmyerss.github.io/save-your-season/">
+<h2>Save Your Season</h2>
+<p>Take over a Premier League or La Liga club midseason in a football career simulator.</p>
+<span>Play Save Your Season <span aria-hidden="true">→</span></span>
+</a>
+<a class="game favorites" href="https://markfmyerss.github.io/fan-favorites/">
+<h2>Fan Favorites</h2>
+<p>Rank your favorite NFL, NBA, and MLB players and share your picks.</p>
+<span>Open Fan Favorites <span aria-hidden="true">→</span></span>
+</a>
+</div>
+<footer>Built by <a href="https://x.com/markfm18">markfm18</a></footer>
+</main>
+</body>
+</html>
