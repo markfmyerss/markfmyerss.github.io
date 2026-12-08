@@ -21,6 +21,29 @@ p { color:#e1e8f4; margin:.85rem 0 1.5rem }
 .game:hover span { text-decoration:underline }
 a:focus-visible { outline:3px solid #fff; outline-offset:4px }
 footer { margin-top:2rem; color:#c6d0e3; font-size:.9rem }
+
+.game { padding:0; overflow:hidden; transition:transform .2s,box-shadow .2s }
+.game:is(:hover,:focus-visible) { transform:translateY(-5px); box-shadow:0 18px 32px #0006 }
+.details { display:flex; flex-direction:column; flex:1; padding:1.6rem }
+.preview { min-height:13rem; padding:1.4rem; display:grid; align-content:center; border-bottom:1px solid #ffffff40 }
+.season { background:#1a233c }
+.season .preview { background:radial-gradient(circle,#b6c8ff32 1px,transparent 2px),radial-gradient(ellipse at top right,#50338a,transparent 67%),linear-gradient(135deg,#174579,#241940); background-size:20px 20px,auto,auto }
+.favorites { background:#1a1b23 }
+.favorites .preview { background:linear-gradient(130deg,#242b3b,#101014 75%) }
+.panel { width:min(100%,20rem); margin:auto; transition:transform .2s }
+.game:is(:hover,:focus-visible) .panel { transform:scale(1.04) }
+.preview-title { display:block; font-size:1.35rem; font-weight:850; margin-bottom:.6rem }
+.favorites .preview-title { font-style:italic; text-transform:uppercase; letter-spacing:.06em }
+.tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.5rem }
+.tags b { font-size:.7rem; background:#151a2c; border:1px solid #ffffff55; border-radius:.35rem; padding:.24rem .5rem }
+.tiles { display:grid; grid-template-columns:1fr 1fr; gap:.5rem }
+.tile { padding:.65rem .35rem; border:1px solid #ffffff55; border-radius:.45rem; text-align:center; font-size:.7rem; font-weight:800 }
+.united { background:repeating-linear-gradient(90deg,#a41d2a 0 20px,#8e1823 20px 40px) }
+.barcelona { background:repeating-linear-gradient(90deg,#13467e 0 22px,#8b224a 22px 44px) }
+.player { background:#242b39; border-top:3px solid #6d9fe0 }
+.player:last-child { border-top-color:#ed7780 }
+.player strong { display:block; font-size:1.2rem; line-height:1.2 }
+@media(prefers-reduced-motion:reduce) { .game,.panel { transition:none; transform:none!important } }
 </style>
 </head>
 <body>
@@ -28,14 +51,26 @@ footer { margin-top:2rem; color:#c6d0e3; font-size:.9rem }
 <h1>Choose a game</h1>
 <div class="games">
 <a class="game season" href="https://markfmyerss.github.io/save-your-season/">
-<h2>Save Your Season</h2>
+<div class="preview" aria-hidden="true"><div class="panel">
+<strong class="preview-title">Choose your club</strong>
+<div class="tags"><b>Premier League</b><b>La Liga</b></div>
+<div class="tiles"><b class="tile united">Manchester United</b><b class="tile barcelona">FC Barcelona</b></div>
+</div></div>
+<div class="details"><h2>Save Your Season</h2>
 <p>Take over a Premier League or La Liga club midseason in a football career simulator.</p>
 <span>Play Save Your Season <span aria-hidden="true">→</span></span>
+</div>
 </a>
 <a class="game favorites" href="https://markfmyerss.github.io/fan-favorites/">
-<h2>Fan Favorites</h2>
+<div class="preview" aria-hidden="true"><div class="panel">
+<strong class="preview-title">Fan Favorites</strong>
+<div class="tags"><b>NFL</b><b>NBA</b><b>MLB</b></div>
+<div class="tiles"><b class="tile player"><strong>17</strong>Josh Allen</b><b class="tile player"><strong>15</strong>Patrick Mahomes</b></div>
+</div></div>
+<div class="details"><h2>Fan Favorites</h2>
 <p>Rank your favorite NFL, NBA, and MLB players and share your picks.</p>
 <span>Open Fan Favorites <span aria-hidden="true">→</span></span>
+</div>
 </a>
 </div>
 <footer>Built by <a href="https://x.com/markfm18">markfm18</a></footer>
