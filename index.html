@@ -43,7 +43,7 @@ footer { margin-top:2rem; color:#c6d0e3; font-size:.9rem }
 .player { background:#242b39; border-top:3px solid #6d9fe0 }
 .player:last-child { border-top-color:#ed7780 }
 .player strong { display:block; font-size:1.2rem; line-height:1.2 }
-@media(prefers-reduced-motion:reduce) { .game,.panel { transition:none; transform:none!important } }
+@media(prefers-reduced-motion:reduce) { .game,.game:is(:hover,:focus-visible) .preview img { transition:none; transform:none } }
 </style>
 </head>
 <body>
@@ -51,22 +51,14 @@ footer { margin-top:2rem; color:#c6d0e3; font-size:.9rem }
 <h1>Choose a game</h1>
 <div class="games">
 <a class="game season" href="https://markfmyerss.github.io/save-your-season/">
-<div class="preview" aria-hidden="true"><div class="panel">
-<strong class="preview-title">Choose your club</strong>
-<div class="tags"><b>Premier League</b><b>La Liga</b></div>
-<div class="tiles"><b class="tile united">Manchester United</b><b class="tile barcelona">FC Barcelona</b></div>
-</div></div>
+<div class="preview"><img src="https://markfmyerss.github.io/save-your-season/share-preview.jpg" alt="" decoding="async"></div>
 <div class="details"><h2>Save Your Season</h2>
 <p>Take over a Premier League or La Liga club midseason in a football career simulator.</p>
 <span>Play Save Your Season <span aria-hidden="true">→</span></span>
 </div>
 </a>
 <a class="game favorites" href="https://markfmyerss.github.io/fan-favorites/">
-<div class="preview" aria-hidden="true"><div class="panel">
-<strong class="preview-title">Fan Favorites</strong>
-<div class="tags"><b>NFL</b><b>NBA</b><b>MLB</b></div>
-<div class="tiles"><b class="tile player"><strong>17</strong>Josh Allen</b><b class="tile player"><strong>15</strong>Patrick Mahomes</b></div>
-</div></div>
+<div class="preview"><img src="https://markfmyerss.github.io/fan-favorites/assets/link-preview-v3.png" alt="" decoding="async"></div>
 <div class="details"><h2>Fan Favorites</h2>
 <p>Rank your favorite NFL, NBA, and MLB players and share your picks.</p>
 <span>Open Fan Favorites <span aria-hidden="true">→</span></span>
