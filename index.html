@@ -10,6 +10,8 @@ if (location.hash.startsWith('#ranking=')) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Play Save Your Season or rank your favorite NFL, NBA, and MLB players.">
 <title>markfm18 · Sports Games</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Sans:wght@700&display=swap">
 <style>
 * { box-sizing:border-box }
 body { margin:0; min-height:100vh; background:#11192b; color:#f7f8ff; font:1rem/1.55 system-ui,sans-serif }
@@ -18,7 +20,6 @@ h1 { font-size:clamp(2.75rem,8vw,5rem); line-height:1; letter-spacing:-.055em; m
 .games { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1rem }
 a { color:inherit }
 .game { display:flex; flex-direction:column; padding:clamp(1.4rem,4vw,2.4rem); border:1px solid #ffffff40; border-radius:1rem; text-decoration:none }
-.season { background:linear-gradient(135deg,#244578,#342756) }
 .favorites { background:linear-gradient(135deg,#314c3d,#172d33) }
 h2 { font-size:clamp(1.65rem,4vw,2.35rem); letter-spacing:-.04em; line-height:1.1; margin:0 }
 p { color:#e1e8f4; margin:.85rem 0 1.5rem }
@@ -32,6 +33,48 @@ footer { margin-top:2rem; color:#c6d0e3; font-size:.9rem }
 .details { display:flex; flex-direction:column; flex:1; padding:1.6rem }
 .preview { height:13rem; flex:none; overflow:hidden; background:#121722; border-bottom:1px solid #ffffff40 }
 .preview img { display:block; width:100%; height:100%; object-fit:contain }
+.season {
+  --lime:#bce96d;
+  background:#172822;
+  color:#f0f5ee;
+  border-color:#41604e;
+}
+.season:is(:hover,:focus-visible) { border-color:var(--lime) }
+.season .preview {
+  position:relative;
+  container-type:inline-size;
+  display:flex;
+  align-items:center;
+  background:radial-gradient(ellipse at 85% 4%,#355b36,transparent 58%),
+    radial-gradient(ellipse at -10% 30%,#124039,transparent 58%),#0e1b16;
+  border-bottom-color:#355348;
+}
+.season .wordmark {
+  margin-left:8%;
+  max-width:51%;
+  font:700 min(10cqw,3.15rem)/.93 "IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+}
+.season .wordmark small {
+  display:block;
+  margin-bottom:1.15em;
+  color:#c1d9cb;
+  font:700 min(2.25cqw,.72rem)/1.3 "IBM Plex Sans",system-ui,sans-serif;
+  letter-spacing:.13em;
+}
+.season .wordmark b { display:block; color:var(--lime); font-weight:inherit }
+.season .pitch {
+  position:absolute;
+  height:81%;
+  width:33%;
+  right:7%;
+  transform:rotate(9deg);
+  filter:drop-shadow(0 8px 9px #020c0755);
+}
+.season h2 { font-family:"IBM Plex Sans Condensed",system-ui,sans-serif; letter-spacing:-.025em }
+.season p { color:#b2cbbd }
+.season .details > span { color:var(--lime) }
 @media(prefers-reduced-motion:reduce) { .game { transition:none; transform:none } }
 </style>
 </head>
@@ -40,7 +83,36 @@ footer { margin-top:2rem; color:#c6d0e3; font-size:.9rem }
 <h1>Choose a game</h1>
 <div class="games">
 <a class="game season" href="https://markfmyerss.github.io/save-your-season/">
-<div class="preview"><img src="https://markfmyerss.github.io/save-your-season/share-preview.jpg" alt="" decoding="async"></div>
+<div class="preview" aria-hidden="true">
+  <div class="wordmark"><small>Football career simulator</small>Save Your<b>Season</b></div>
+  <svg class="pitch" viewBox="0 0 148 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grass" patternUnits="userSpaceOnUse" width="148" height="32" y="2">
+        <path fill="#1a5036" d="M0 0h148v32H0z"/>
+        <path fill="#205f41" d="M0 0h148v16H0z"/>
+      </pattern>
+      <g id="shirt">
+        <path fill="currentColor" stroke="#102d20" stroke-linejoin="round" d="M-3-8q3 4 6 0l5 2 3 5-4 2-1-2v10H-6V-1l-1 2-4-2 3-5z"/>
+        <path stroke="#0c2824" stroke-opacity=".24" d="M-6 6H6M-10-3l4 2M10-3 6-1"/>
+      </g>
+    </defs>
+    <g stroke="#8ab99a" stroke-width="1">
+      <rect x="2" y="2" width="144" height="192" rx="4" fill="url(#grass)"/>
+      <path d="M2 98h144M34 2v28h80V2M56 2v10h36V2M34 194v-28h80v28M56 194v-10h36v10"/>
+      <circle cx="74" cy="98" r="17"/>
+      <circle cx="74" cy="98" r="1.3" fill="#8ab99a"/>
+      <path d="M60 30q14 14 28 0M60 166q14-14 28 0"/>
+    </g>
+    <g color="#f0f5ee">
+      <use href="#shirt" x="74" y="23"/>
+      <use href="#shirt" x="24" y="56"/><use href="#shirt" x="74" y="66"/><use href="#shirt" x="124" y="56"/>
+      <use href="#shirt" x="46" y="104"/><use href="#shirt" x="102" y="104"/>
+      <use href="#shirt" x="19" y="136"/><use href="#shirt" x="55" y="148"/>
+      <use href="#shirt" x="93" y="148"/><use href="#shirt" x="129" y="136"/>
+      <use href="#shirt" x="74" y="179" color="#bce96d"/>
+    </g>
+  </svg>
+</div>
 <div class="details"><h2>Save Your Season</h2>
 <p>Take over a Premier League or La Liga club midseason in a football career simulator.</p>
 <span>Play Save Your Season <span aria-hidden="true">→</span></span>
